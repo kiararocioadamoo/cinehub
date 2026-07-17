@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0b1020;
+  --bg-secondary: #111827;
+  --bg-card: #172033;
+  --bg-elevated: #1f2937;
+  --bg-input: #0d1324;
+  --text-primary: #edf3ff;
+  --text-secondary: #a8b3c7;
+  --text-muted: #748094;
+  --accent: #58a6ff;
+  --accent-hover: #79c0ff;
+  --accent-dim: rgba(88, 166, 255, 0.16);
+  --danger: #ff6b6b;
+  --success: #42d392;
+  --star: #f0c040;
+  --border: rgba(148, 163, 184, 0.18);
+  --radius: 8px;
+  --shadow: 0 16px 48px rgba(0, 0, 0, 0.34);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(88, 166, 255, 0.12), transparent 32rem),
+    var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea { font: inherit; }
+
+button { transition: border-color 0.18s, background 0.18s, color 0.18s, transform 0.18s; }
+
+a { color: inherit; }
+
+img { max-width: 100%; display: block; }

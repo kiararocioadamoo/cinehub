@@ -1,0 +1,302 @@
+[33m❯[39m Building...
+[32m✔[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                   [2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                    [2m | [22m[36m17.74 kB[39m[2m | [22m
+[32mchunk-Y6JRKIRM.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m2.85 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                  [2m | [22m [36m1.25 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m           [2m | [22m[1m21.84 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                   [2m | [22m[1mRaw size[22m
+[32mchunk-2MD774BJ.js[39m  [2m | [22m[2msearch-component[22m        [2m | [22m[36m33.75 kB[39m[2m | [22m
+[32mchunk-SMD2CLKO.js[39m  [2m | [22m[2mmovie-detail-component[22m  [2m | [22m[36m25.46 kB[39m[2m | [22m
+[32mchunk-JBCQI4LY.js[39m  [2m | [22m[2mlogin-component[22m         [2m | [22m[36m22.90 kB[39m[2m | [22m
+[32mchunk-UGL623M4.js[39m  [2m | [22m[2mwatched-list-component[22m  [2m | [22m[36m21.64 kB[39m[2m | [22m
+[32mchunk-YATLGULW.js[39m  [2m | [22m[2mwatchlist-page-component[22m[2m | [22m[36m19.46 kB[39m[2m | [22m
+[32mchunk-DE4JJXHJ.js[39m  [2m | [22m[2mavatar-picker-component[22m [2m | [22m[36m16.79 kB[39m[2m | [22m
+[32mchunk-Z5HBEE5V.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m5.96 kB[39m[2m | [22m
+[32mchunk-FPQMAWUX.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m4.17 kB[39m[2m | [22m
+[32mchunk-YNI77TPI.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m1.40 kB[39m[2m | [22m
+[32mchunk-YB4OC73K.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m1.36 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.389 seconds] - 2026-07-14T23:33:26.514Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m17.82 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.299 seconds] - 2026-07-15T00:33:53.052Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.335 seconds] - 2026-07-15T00:34:26.890Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '() => "male" | "female" | null' is not assignable to parameter of type 'Gender | null'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:143:44:
+[37m      143 │   genderRestriction = signal<Gender | null>([32m() => {[37m
+          ╵                                             [32m~~~~~~~[0m
+
+  Did you mean to call this expression?
+
+    src/app/shared/components/character-picker/character-picker.component.ts:143:44:
+[37m      143 │   genderRestriction = signal<Gender | null>([32m() => {[37m
+          ╵                                             [32m~~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.160 seconds] - 2026-07-15T00:34:47.285Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '() => "male" | "female" | null' is not assignable to parameter of type 'Gender | null'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:143:44:
+[37m      143 │   genderRestriction = signal<Gender | null>([32m() => {[37m
+          ╵                                             [32m~~~~~~~[0m
+
+  Did you mean to call this expression?
+
+    src/app/shared/components/character-picker/character-picker.component.ts:143:44:
+[37m      143 │   genderRestriction = signal<Gender | null>([32m() => {[37m
+          ╵                                             [32m~~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.162 seconds] - 2026-07-15T00:35:01.505Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '() => "male" | "female" | null' is not assignable to parameter of type 'Gender | null'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:143:44:
+[37m      143 │   genderRestriction = signal<Gender | null>([32m() => {[37m
+          ╵                                             [32m~~~~~~~[0m
+
+  Did you mean to call this expression?
+
+    src/app/shared/components/character-picker/character-picker.component.ts:143:44:
+[37m      143 │   genderRestriction = signal<Gender | null>([32m() => {[37m
+          ╵                                             [32m~~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.146 seconds] - 2026-07-15T00:35:06.932Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'computed'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:143:22:
+[37m      143 │   genderRestriction = [32mcomputed[37m<Gender | null>(() => {
+          ╵                       [32m~~~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-IZP2542K.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m22.83 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                    [2m | [22m [36m17.58 kB[39m[2m | [22m
+[32mchunk-BGPEE7JS.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m2.94 kB[39m[2m | [22m
+[32mchunk-Y6JRKIRM.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m2.85 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                  [2m | [22m  [36m1.25 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m           [2m | [22m [1m47.44 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-2MD774BJ.js[39m  [2m | [22m[2msearch-component[22m        [2m | [22m [36m33.75 kB[39m[2m | [22m
+[32mchunk-SMD2CLKO.js[39m  [2m | [22m[2mmovie-detail-component[22m  [2m | [22m [36m25.46 kB[39m[2m | [22m
+[32mchunk-UGL623M4.js[39m  [2m | [22m[2mwatched-list-component[22m  [2m | [22m [36m21.64 kB[39m[2m | [22m
+[32mchunk-5WI4P4MI.js[39m  [2m | [22m[2mavatar-picker-component[22m [2m | [22m [36m20.40 kB[39m[2m | [22m
+[32mchunk-YATLGULW.js[39m  [2m | [22m[2mwatchlist-page-component[22m[2m | [22m [36m19.46 kB[39m[2m | [22m
+[32mchunk-Z5HBEE5V.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m5.96 kB[39m[2m | [22m
+[32mchunk-FPQMAWUX.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m4.17 kB[39m[2m | [22m
+[32mchunk-YNI77TPI.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m1.40 kB[39m[2m | [22m
+[32mchunk-YB4OC73K.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m1.36 kB[39m[2m | [22m
+[32mchunk-6JKQXGZT.js[39m  [2m | [22m[2mlogin-component[22m         [2m | [22m[36m240 bytes[39m[2m | [22m
+
+Application bundle generation complete. [0.132 seconds] - 2026-07-15T00:35:09.983Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.129 seconds] - 2026-07-15T01:09:02.071Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'initials' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/auth/pages/login/login.component.ts:22:26:
+[37m      22 │   return { initials: char.[32minitials[37m, gradient: char.gradient };
+         ╵                           [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'gradient' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/auth/pages/login/login.component.ts:22:51:
+[37m      22 │   return { initials: char.initials, gradient: char.[32mgradient[37m };
+         ╵                                                    [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'gradient' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:24:63:
+[37m      24 │ ...     <span class="circle" [style.background]="pair.male.[32mgradient[37m">
+         ╵                                                            [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'initials' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:25:27:
+[37m      25 │               {{ pair.male.[32minitials[37m }}
+         ╵                            [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'gradient' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:40:65:
+[37m      40 │ ...   <span class="circle" [style.background]="pair.female.[32mgradient[37m">
+         ╵                                                            [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'initials' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/components/character-picker/character-picker.component.ts:41:29:
+[37m      41 │               {{ pair.female.[32minitials[37m }}
+         ╵                              [32m~~~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.185 seconds] - 2026-07-15T01:09:11.527Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'initials' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/auth/pages/login/login.component.ts:22:26:
+[37m      22 │   return { initials: char.[32minitials[37m, gradient: char.gradient };
+         ╵                           [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'gradient' does not exist on type 'Character'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/auth/pages/login/login.component.ts:22:51:
+[37m      22 │   return { initials: char.initials, gradient: char.[32mgradient[37m };
+         ╵                                                    [32m~~~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.130 seconds] - 2026-07-15T01:09:32.325Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2322: Type '{ image: string; } | null' is not assignable to type '{ initials: string; gradient: string; } | null'.
+  Type '{ image: string; }' is missing the following properties from type '{ initials: string; gradient: string; }': initials, gradient[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/layout/navbar/navbar.component.ts:116:4:
+[37m      116 │     [32mreturn[37m resolveCharacterAvatar(this.authService.avatarUrl());
+          ╵     [32m~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-7UQ54UNX.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m23.41 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                    [2m | [22m [36m18.01 kB[39m[2m | [22m
+[32mchunk-Y6JRKIRM.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m2.85 kB[39m[2m | [22m
+[32mchunk-G3OCY7EM.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m2.41 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                  [2m | [22m  [36m1.25 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m           [2m | [22m [1m47.93 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-2MD774BJ.js[39m  [2m | [22m[2msearch-component[22m        [2m | [22m [36m33.75 kB[39m[2m | [22m
+[32mchunk-SMD2CLKO.js[39m  [2m | [22m[2mmovie-detail-component[22m  [2m | [22m [36m25.46 kB[39m[2m | [22m
+[32mchunk-UGL623M4.js[39m  [2m | [22m[2mwatched-list-component[22m  [2m | [22m [36m21.64 kB[39m[2m | [22m
+[32mchunk-FKHGD6GC.js[39m  [2m | [22m[2mavatar-picker-component[22m [2m | [22m [36m20.43 kB[39m[2m | [22m
+[32mchunk-YATLGULW.js[39m  [2m | [22m[2mwatchlist-page-component[22m[2m | [22m [36m19.46 kB[39m[2m | [22m
+[32mchunk-Z5HBEE5V.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m5.96 kB[39m[2m | [22m
+[32mchunk-FPQMAWUX.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m4.17 kB[39m[2m | [22m
+[32mchunk-YNI77TPI.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m1.40 kB[39m[2m | [22m
+[32mchunk-YB4OC73K.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m1.36 kB[39m[2m | [22m
+[32mchunk-PC4GFLKV.js[39m  [2m | [22m[2mlogin-component[22m         [2m | [22m[36m240 bytes[39m[2m | [22m
+
+Application bundle generation complete. [0.175 seconds] - 2026-07-15T01:09:41.321Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                  [2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                   [2m | [22m[36m18.01 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                  [2m | [22m[1mRaw size[22m
+[32mchunk-EKJSCJCV.js[39m  [2m | [22m[2mavatar-picker-component[22m[2m | [22m[36m20.42 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.205 seconds] - 2026-07-15T01:15:46.232Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-RJSY77XX.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m23.41 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m [36m18.01 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-D5DA2INB.js[39m  [2m | [22m[2mlogin-component[22m[2m | [22m[36m240 bytes[39m[2m | [22m
+
+Application bundle generation complete. [0.150 seconds] - 2026-07-15T01:15:54.636Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-QSJE3R6J.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m23.41 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m [36m18.01 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-FXPPWQM5.js[39m  [2m | [22m[2mlogin-component[22m[2m | [22m[36m240 bytes[39m[2m | [22m
+
+Application bundle generation complete. [0.147 seconds] - 2026-07-15T01:16:00.632Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-P7OMQH5H.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m23.41 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                    [2m | [22m [36m18.01 kB[39m[2m | [22m
+[32mchunk-2NNF3V7F.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m2.85 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-CJR7PPBL.js[39m  [2m | [22m[2mavatar-picker-component[22m [2m | [22m [36m20.42 kB[39m[2m | [22m
+[32mchunk-3LFOCJW7.js[39m  [2m | [22m[2mwatchlist-page-component[22m[2m | [22m [36m19.46 kB[39m[2m | [22m
+[32mchunk-Y7F4FYBS.js[39m  [2m | [22m[2mlogin-component[22m         [2m | [22m[36m240 bytes[39m[2m | [22m
+
+Application bundle generation complete. [0.118 seconds] - 2026-07-15T01:20:46.794Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-KXOL2GCY.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m23.41 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                    [2m | [22m [36m18.01 kB[39m[2m | [22m
+[32mchunk-H75IRU66.js[39m  [2m | [22m[2m-[22m                       [2m | [22m  [36m2.92 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m
+[32mchunk-KERW3DW4.js[39m  [2m | [22m[2mavatar-picker-component[22m [2m | [22m [36m20.42 kB[39m[2m | [22m
+[32mchunk-SY347NTQ.js[39m  [2m | [22m[2mwatchlist-page-component[22m[2m | [22m [36m19.46 kB[39m[2m | [22m
+[32mchunk-JYFQQ2TS.js[39m  [2m | [22m[2mlogin-component[22m         [2m | [22m[36m240 bytes[39m[2m | [22m
+
+Application bundle generation complete. [0.109 seconds] - 2026-07-15T01:20:51.247Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-L2BOJ5GU.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m23.25 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m [36m18.01 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-KME7HFVU.js[39m  [2m | [22m[2mlogin-component[22m[2m | [22m[36m240 bytes[39m[2m | [22m
+
+Application bundle generation complete. [0.135 seconds] - 2026-07-15T01:21:15.901Z
+
+Page reload sent to client(s).
