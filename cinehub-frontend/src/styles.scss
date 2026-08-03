@@ -39,3 +39,5 @@ button { transition: border-color 0.18s, background 0.18s, color 0.18s, transfor
 a { color: inherit; }
 
 img { max-width: 100%; display: block; }
+
+body.modal-open { overflow: hidden; }
