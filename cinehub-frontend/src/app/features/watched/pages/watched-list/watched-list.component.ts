@@ -177,7 +177,7 @@ interface SharedWatchedItem {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
     }
@@ -210,7 +210,7 @@ interface SharedWatchedItem {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
     }
@@ -246,7 +246,7 @@ interface SharedWatchedItem {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 800;
       font-size: 0.82rem;
@@ -299,7 +299,7 @@ interface SharedWatchedItem {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
     }

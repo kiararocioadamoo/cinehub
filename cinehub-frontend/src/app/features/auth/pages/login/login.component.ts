@@ -1,63 +1,34 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService, ProfileInfo } from '../../../../core/auth/auth.service';
-import { CHARACTERS, Character } from '../../../../shared/components/character-icons.data';
-
-interface LoginProfile {
-  username: string;
-  displayName: string;
-  initials: string;
-  tone: string;
-}
-
-const ALL_CHARACTERS: Character[] = CHARACTERS.flatMap((p) => [p.male, p.female]);
-const CHAR_MAP = new Map(ALL_CHARACTERS.map((c) => [c.id, c]));
-
-export function resolveAvatar(avatarUrl: string | null): { image: string } | null {
-  if (!avatarUrl) return null;
-  if (avatarUrl.startsWith('char:')) {
-    const char = CHAR_MAP.get(avatarUrl.slice(5));
-    return char ? { image: char.image } : null;
-  }
-  if (avatarUrl.startsWith('data:image')) {
-    return { image: avatarUrl };
-  }
-  return null;
-}
+import { AuthService } from '../../../../core/auth/auth.service';
+import { AvatarUploadService } from '../../services/avatar-upload.service';
+import { resolveAvatar } from '../../utils/resolve-avatar';
+import { LoginProfile, ProfilePickerComponent } from '../../components/profile-picker/profile-picker.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, ProfilePickerComponent],
   template: `
     <main class="login-screen">
       <section class="profiles" aria-label="Elegir perfil">
-        <p class="brand">CineHub</p>
+        <p class="brand">Cine<span>Hub</span></p>
 
         @if (!selectedProfile()) {
           <h1>Quien va a mirar?</h1>
-          <div class="profile-grid">
-            @for (profile of profiles; track profile.username) {
-              <button type="button" class="profile" (click)="selectProfile(profile)">
-                @if (getAvatarDisplay(profile.username); as av) {
-                  <span class="avatar avatar-img">
-                    <img [src]="av.image" [alt]="profile.displayName" />
-                  </span>
-                } @else {
-                  <span class="avatar" [style.background]="profile.tone">{{ profile.initials }}</span>
-                }
-                <span>{{ profile.displayName }}</span>
-              </button>
-            }
-          </div>
+          <app-profile-picker
+            [profiles]="profiles"
+            [avatarImages]="avatarImages()"
+            (select)="selectProfile($event)"
+          />
         } @else {
           <button type="button" class="back" (click)="clearProfile()">Cambiar perfil</button>
 
           <div class="selected">
-            @if (getAvatarDisplay(selectedProfile()!.username); as av) {
+            @if (avatarImages()[selectedProfile()!.username]; as image) {
               <span class="avatar large avatar-img">
-                <img [src]="av.image" [alt]="selectedProfile()!.displayName" />
+                <img [src]="image" [alt]="selectedProfile()!.displayName" />
               </span>
             } @else {
               <span class="avatar large" [style.background]="selectedProfile()!.tone">
@@ -109,7 +80,7 @@ export function resolveAvatar(avatarUrl: string | null): { image: string } | nul
       padding: 1.25rem;
       background:
         linear-gradient(180deg, rgba(5, 9, 18, 0.2), var(--bg-primary)),
-        radial-gradient(circle at 30% 10%, rgba(88, 166, 255, 0.18), transparent 26rem);
+        radial-gradient(circle at 30% 10%, rgba(242, 169, 59, 0.16), transparent 26rem);
     }
     .profiles {
       width: min(100%, 760px);
@@ -117,45 +88,30 @@ export function resolveAvatar(avatarUrl: string | null): { image: string } | nul
     }
     .brand {
       margin: 0 0 2rem;
-      color: var(--accent);
-      font-size: 2rem;
-      font-weight: 900;
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
     }
+    .brand span { color: var(--accent); }
     h1 {
       margin: 0 0 2rem;
       font-size: clamp(2rem, 7vw, 4rem);
       line-height: 1;
     }
-    .profile-grid {
+    .selected {
       display: grid;
-      grid-template-columns: repeat(2, minmax(130px, 180px));
-      justify-content: center;
-      gap: clamp(1rem, 4vw, 1.75rem);
-    }
-    .profile {
-      display: grid;
-      gap: 0.9rem;
       justify-items: center;
-      border: 0;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 1.05rem;
-      font-weight: 800;
+      margin-bottom: 1.25rem;
     }
     .avatar {
       display: grid;
-      width: min(34vw, 130px);
-      max-width: 130px;
-      aspect-ratio: 1;
       place-items: center;
-      border: 2px solid transparent;
-      border-radius: 8px;
+      border-radius: 50%;
       color: white;
-      font-size: 3rem;
-      font-weight: 900;
+      font-family: var(--font-body);
+      font-weight: 800;
       box-shadow: var(--shadow);
-      transition: transform 0.18s, border-color 0.18s;
       overflow: hidden;
     }
     .avatar-img {
@@ -167,21 +123,9 @@ export function resolveAvatar(avatarUrl: string | null): { image: string } | nul
       height: 100%;
       object-fit: cover;
     }
-    .profile:hover {
-      color: var(--text-primary);
-      transform: translateY(-3px);
-    }
-    .profile:hover .avatar {
-      border-color: var(--text-primary);
-      transform: scale(1.03);
-    }
-    .selected {
-      display: grid;
-      justify-items: center;
-      margin-bottom: 1.25rem;
-    }
     .avatar.large {
       width: 100px;
+      aspect-ratio: 1;
       margin-bottom: 0.9rem;
       font-size: 2.4rem;
     }
@@ -243,7 +187,7 @@ export function resolveAvatar(avatarUrl: string | null): { image: string } | nul
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
     }
@@ -280,30 +224,25 @@ export function resolveAvatar(avatarUrl: string | null): { image: string } | nul
       color: var(--danger);
       font-size: 0.9rem;
     }
-    @media (max-width: 480px) {
-      .profile-grid {
-        grid-template-columns: repeat(2, minmax(110px, 1fr));
-      }
-      .avatar { font-size: 2.25rem; }
-    }
   `,
 })
 export class LoginComponent implements OnInit {
   private authService = inject(AuthService);
+  private avatarUpload = inject(AvatarUploadService);
   private router = inject(Router);
 
   profiles: LoginProfile[] = [
     {
-      username: 'kiara',
-      displayName: 'Kiara',
-      initials: 'K',
-      tone: 'linear-gradient(135deg, #2563eb, #38bdf8)',
-    },
-    {
       username: 'santi',
       displayName: 'Santi',
       initials: 'S',
-      tone: 'linear-gradient(135deg, #db2777, #f97316)',
+      tone: 'var(--avatar-gradient-warm)',
+    },
+    {
+      username: 'kiara',
+      displayName: 'Kiara',
+      initials: 'K',
+      tone: 'var(--avatar-gradient-cool)',
     },
   ];
 
@@ -316,6 +255,14 @@ export class LoginComponent implements OnInit {
 
   private avatarMap = signal<Record<string, string | null>>({});
 
+  avatarImages = computed<Record<string, string | null>>(() => {
+    const images: Record<string, string | null> = {};
+    for (const profile of this.profiles) {
+      images[profile.username] = resolveAvatar(this.avatarMap()[profile.username] ?? null)?.image ?? null;
+    }
+    return images;
+  });
+
   ngOnInit() {
     this.authService.getProfiles().subscribe({
       next: (profiles) => {
@@ -326,12 +273,6 @@ export class LoginComponent implements OnInit {
         this.avatarMap.set(map);
       },
     });
-  }
-
-  getAvatarDisplay(username: string): { image: string } | null {
-    const avatarUrl = this.avatarMap()[username];
-    if (avatarUrl === undefined) return null;
-    return resolveAvatar(avatarUrl);
   }
 
   selectProfile(profile: LoginProfile) {
@@ -359,8 +300,8 @@ export class LoginComponent implements OnInit {
     this.savingPhoto.set(true);
     this.photoError.set('');
 
-    this.readFileAsDataUrl(file)
-      .then((dataUrl) => this.downscaleImage(dataUrl, 256))
+    this.avatarUpload
+      .prepareAvatar(file, 256)
       .then((resized) =>
         this.authService.updateProfileAvatar(profile.username, resized).subscribe({
           next: (updated) => {
@@ -378,38 +319,6 @@ export class LoginComponent implements OnInit {
         this.savingPhoto.set(false);
         this.photoError.set('No se pudo leer la imagen. Probá con otro archivo.');
       });
-  }
-
-  private readFileAsDataUrl(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = () => reject(new Error('read failed'));
-      reader.readAsDataURL(file);
-    });
-  }
-
-  private downscaleImage(dataUrl: string, maxSize: number): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-        const w = Math.max(1, Math.round(img.width * scale));
-        const h = Math.max(1, Math.round(img.height * scale));
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          reject(new Error('no canvas ctx'));
-          return;
-        }
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.82));
-      };
-      img.onerror = () => reject(new Error('image load failed'));
-      img.src = dataUrl;
-    });
   }
 
   onSubmit() {

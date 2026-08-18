@@ -167,7 +167,7 @@ interface SharedItem {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
     }
@@ -182,7 +182,7 @@ interface SharedItem {
       cursor: pointer;
       font-weight: 900;
     }
-    .roulette-btn:hover:not(:disabled) { background: rgba(88, 166, 255, 0.28); }
+    .roulette-btn:hover:not(:disabled) { background: rgba(242, 169, 59, 0.28); }
     .roulette-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .search-panel {
       margin-bottom: 1.5rem;
@@ -212,7 +212,7 @@ interface SharedItem {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
     }
@@ -248,7 +248,7 @@ interface SharedItem {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 800;
       font-size: 0.82rem;

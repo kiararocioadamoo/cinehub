@@ -209,7 +209,7 @@ interface SegmentLabel {
       border: 0;
       border-radius: var(--radius);
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
       font-size: 1rem;
@@ -253,7 +253,7 @@ interface SegmentLabel {
       font-size: 0.85rem;
       text-decoration: none;
     }
-    .btn.primary { border: 0; background: var(--accent); color: #06111f; }
+    .btn.primary { border: 0; background: var(--accent); color: var(--accent-ink); }
     .btn.primary:hover { background: var(--accent-hover); }
     .btn.ghost {
       display: inline-flex;

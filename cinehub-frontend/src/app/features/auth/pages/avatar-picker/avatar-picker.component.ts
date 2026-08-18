@@ -71,7 +71,7 @@ import { Character } from '../../../../shared/components/character-icons.data';
     .save-btn {
       border: 0;
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
     }
     .save-btn:hover {
       background: var(--accent-hover);

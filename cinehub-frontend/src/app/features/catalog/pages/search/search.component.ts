@@ -120,6 +120,10 @@ import { CatalogService } from '../../services/catalog.service';
       border-radius: var(--radius);
       background: rgba(23, 32, 51, 0.72);
     }
+    .quick-search:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
     input {
       min-width: 0;
       border: 0;
@@ -132,7 +136,7 @@ import { CatalogService } from '../../services/catalog.service';
       border: 0;
       border-radius: 6px;
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
       cursor: pointer;
       font-weight: 900;
       padding: 0 0.85rem;

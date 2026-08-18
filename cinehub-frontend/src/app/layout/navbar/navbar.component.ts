@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
-import { resolveAvatar } from '../../features/auth/pages/login/login.component';
+import { resolveAvatar } from '../../features/auth/utils/resolve-avatar';
 
 @Component({
   selector: 'app-navbar',
@@ -9,7 +9,7 @@ import { resolveAvatar } from '../../features/auth/pages/login/login.component';
   imports: [RouterLink, RouterLinkActive],
   template: `
     <nav class="navbar">
-      <a routerLink="/" class="brand">CineHub</a>
+      <a routerLink="/" class="brand">Cine<span>Hub</span></a>
       <div class="links">
         <a routerLink="/search" routerLinkActive="active">Buscar</a>
         <a routerLink="/watchlist" routerLinkActive="active">Por Ver</a>
@@ -45,21 +45,35 @@ import { resolveAvatar } from '../../features/auth/pages/login/login.component';
       z-index: 100;
     }
     .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
       text-decoration: none;
     }
+    .brand span { color: var(--accent); }
     .links { display: flex; gap: 0.4rem; flex: 1; }
     .links a {
+      position: relative;
       color: var(--text-secondary);
       text-decoration: none;
       font-size: 0.9rem;
+      font-weight: 600;
       padding: 0.45rem 0.7rem;
       border-radius: var(--radius);
     }
-    .links a:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
-    .links a.active { color: var(--text-primary); background: var(--accent-dim); }
+    .links a:hover { color: var(--text-primary); background: rgba(245, 239, 228, 0.05); }
+    .links a.active { color: var(--text-primary); }
+    .links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 2px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 6px rgba(242, 169, 59, 0.6);
+    }
     .user {
       display: flex;
       align-items: center;
@@ -86,7 +100,7 @@ import { resolveAvatar } from '../../features/auth/pages/login/login.component';
     .nav-avatar-fallback {
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      background: var(--avatar-gradient-cool);
       color: white;
       font-size: 0.75rem;
       font-weight: 900;

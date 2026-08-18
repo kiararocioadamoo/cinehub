@@ -177,7 +177,7 @@ import { forkJoin } from 'rxjs';
     .primary {
       border: 0;
       background: var(--accent);
-      color: #06111f;
+      color: var(--accent-ink);
     }
     .primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .secondary {
