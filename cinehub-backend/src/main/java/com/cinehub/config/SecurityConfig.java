@@ -31,6 +31,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/profiles").permitAll()
+                .requestMatchers(HttpMethod.PUT, "/api/v1/auth/profiles/*/avatar").permitAll()
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex

@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
-import { resolveCharacterAvatar } from '../../features/auth/pages/login/login.component';
+import { resolveAvatar } from '../../features/auth/pages/login/login.component';
 
 @Component({
   selector: 'app-navbar',
@@ -124,7 +124,7 @@ export class NavbarComponent {
   authService = inject(AuthService);
 
   getAvatarDisplay(): { image: string } | null {
-    return resolveCharacterAvatar(this.authService.avatarUrl());
+    return resolveAvatar(this.authService.avatarUrl());
   }
 
   getInitials(): string {

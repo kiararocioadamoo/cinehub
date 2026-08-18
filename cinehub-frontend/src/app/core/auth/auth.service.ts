@@ -62,6 +62,10 @@ export class AuthService {
     return this.http.get<ProfileInfo[]>(`${API_URL}/profiles`);
   }
 
+  updateProfileAvatar(username: string, avatarUrl: string) {
+    return this.http.put<ProfileInfo>(`${API_URL}/profiles/${username}/avatar`, { avatarUrl });
+  }
+
   private loadUser(): LoginResponse | null {
     const raw = localStorage.getItem(USER_KEY);
     if (!raw) return null;

@@ -14,12 +14,16 @@ interface LoginProfile {
 const ALL_CHARACTERS: Character[] = CHARACTERS.flatMap((p) => [p.male, p.female]);
 const CHAR_MAP = new Map(ALL_CHARACTERS.map((c) => [c.id, c]));
 
-export function resolveCharacterAvatar(avatarUrl: string | null): { image: string } | null {
-  if (!avatarUrl?.startsWith('char:')) return null;
-  const id = avatarUrl.slice(5);
-  const char = CHAR_MAP.get(id);
-  if (!char) return null;
-  return { image: char.image };
+export function resolveAvatar(avatarUrl: string | null): { image: string } | null {
+  if (!avatarUrl) return null;
+  if (avatarUrl.startsWith('char:')) {
+    const char = CHAR_MAP.get(avatarUrl.slice(5));
+    return char ? { image: char.image } : null;
+  }
+  if (avatarUrl.startsWith('data:image')) {
+    return { image: avatarUrl };
+  }
+  return null;
 }
 
 @Component({
@@ -60,9 +64,17 @@ export function resolveCharacterAvatar(avatarUrl: string | null): { image: strin
                 {{ selectedProfile()!.initials }}
               </span>
             }
+            <button type="button" class="photo-btn" (click)="fileInput.click()" [disabled]="savingPhoto()">
+              {{ savingPhoto() ? 'Guardando...' : 'Cambiar foto' }}
+            </button>
+            <input #fileInput type="file" accept="image/*" hidden (change)="onFileSelected($event)" />
             <h1>Hola, {{ selectedProfile()!.displayName }}</h1>
             <p>Ingresa tu contrasena para continuar.</p>
           </div>
+
+          @if (photoError()) {
+            <div class="error">{{ photoError() }}</div>
+          }
 
           @if (error()) {
             <div class="error">{{ error() }}</div>
@@ -170,8 +182,24 @@ export function resolveCharacterAvatar(avatarUrl: string | null): { image: strin
     }
     .avatar.large {
       width: 100px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.9rem;
       font-size: 2.4rem;
+    }
+    .photo-btn {
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(23, 32, 51, 0.7);
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0.45rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      transition: border-color 0.18s, color 0.18s;
+    }
+    .photo-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent-hover);
     }
     .selected h1 {
       margin-bottom: 0.55rem;
@@ -283,35 +311,105 @@ export class LoginComponent implements OnInit {
   password = '';
   loading = signal(false);
   error = signal('');
+  savingPhoto = signal(false);
+  photoError = signal('');
 
-  private avatarMap = new Map<string, string | null>();
+  private avatarMap = signal<Record<string, string | null>>({});
 
   ngOnInit() {
     this.authService.getProfiles().subscribe({
       next: (profiles) => {
+        const map: Record<string, string | null> = {};
         for (const p of profiles) {
-          this.avatarMap.set(p.username, p.avatarUrl);
+          map[p.username] = p.avatarUrl;
         }
+        this.avatarMap.set(map);
       },
     });
   }
 
   getAvatarDisplay(username: string): { image: string } | null {
-    const avatarUrl = this.avatarMap.get(username);
+    const avatarUrl = this.avatarMap()[username];
     if (avatarUrl === undefined) return null;
-    return resolveCharacterAvatar(avatarUrl);
+    return resolveAvatar(avatarUrl);
   }
 
   selectProfile(profile: LoginProfile) {
     this.selectedProfile.set(profile);
     this.password = '';
     this.error.set('');
+    this.photoError.set('');
   }
 
   clearProfile() {
     this.selectedProfile.set(null);
     this.password = '';
     this.error.set('');
+    this.photoError.set('');
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    const profile = this.selectedProfile();
+    if (!profile) return;
+
+    this.savingPhoto.set(true);
+    this.photoError.set('');
+
+    this.readFileAsDataUrl(file)
+      .then((dataUrl) => this.downscaleImage(dataUrl, 256))
+      .then((resized) =>
+        this.authService.updateProfileAvatar(profile.username, resized).subscribe({
+          next: (updated) => {
+            this.avatarMap.update((map) => ({ ...map, [updated.username]: updated.avatarUrl }));
+            this.savingPhoto.set(false);
+            input.value = '';
+          },
+          error: () => {
+            this.savingPhoto.set(false);
+            this.photoError.set('No se pudo guardar la foto. Probá con una imagen más chica.');
+          },
+        }),
+      )
+      .catch(() => {
+        this.savingPhoto.set(false);
+        this.photoError.set('No se pudo leer la imagen. Probá con otro archivo.');
+      });
+  }
+
+  private readFileAsDataUrl(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(new Error('read failed'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  private downscaleImage(dataUrl: string, maxSize: number): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('no canvas ctx'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => reject(new Error('image load failed'));
+      img.src = dataUrl;
+    });
   }
 
   onSubmit() {

@@ -59,12 +59,8 @@ public class AuthController {
         User user = userRepository.findById(userId).orElseThrow();
 
         String avatarUrl = request.getAvatarUrl();
-        if (avatarUrl != null && avatarUrl.startsWith("data:image")) {
-            String base64Data = avatarUrl.substring(avatarUrl.indexOf(",") + 1);
-            byte[] decoded = Base64.getDecoder().decode(base64Data);
-            if (decoded.length > 500 * 1024) {
-                return ResponseEntity.badRequest().build();
-            }
+        if (!isValidAvatar(avatarUrl)) {
+            return ResponseEntity.badRequest().build();
         }
 
         user.setAvatarUrl(avatarUrl);
@@ -74,8 +70,53 @@ public class AuthController {
         return ResponseEntity.ok(toLoginResponse(token, user));
     }
 
+    @PutMapping("/profiles/{username}/avatar")
+    public ResponseEntity<ProfileResponse> updateProfileAvatar(
+            @PathVariable String username,
+            @Valid @RequestBody AvatarUpdateRequest request
+    ) {
+        String avatarUrl = request.getAvatarUrl();
+        if (!isValidUploadedPhoto(avatarUrl)) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        User user = userRepository.findByUsername(username).orElseThrow();
+
+        user.setAvatarUrl(avatarUrl);
+        userRepository.save(user);
+
+        return ResponseEntity.ok(new ProfileResponse(user.getUsername(), user.getDisplayName(), user.getAvatarUrl()));
+    }
+
     private LoginResponse toLoginResponse(String token, User user) {
         return new LoginResponse(token, user.getUsername(), user.getDisplayName(), user.getAvatarUrl());
+    }
+
+    private boolean isValidAvatar(String avatarUrl) {
+        if (avatarUrl == null || !avatarUrl.startsWith("data:image")) {
+            return true;
+        }
+        return isDecodedSizeWithinLimit(avatarUrl);
+    }
+
+    private boolean isValidUploadedPhoto(String avatarUrl) {
+        if (avatarUrl == null) {
+            return true;
+        }
+        if (!avatarUrl.startsWith("data:image")) {
+            return false;
+        }
+        return isDecodedSizeWithinLimit(avatarUrl);
+    }
+
+    private boolean isDecodedSizeWithinLimit(String avatarUrl) {
+        try {
+            String base64Data = avatarUrl.substring(avatarUrl.indexOf(",") + 1);
+            byte[] decoded = Base64.getDecoder().decode(base64Data);
+            return decoded.length <= 500 * 1024;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     private String extractUserId(HttpServletRequest request) {

@@ -19,8 +19,10 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
@@ -77,6 +79,49 @@ class AuthControllerTest {
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType("application/json")
                         .content("{}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldUpdateProfileAvatarWithoutAuthentication() throws Exception {
+        User user = new User();
+        user.setId("id1");
+        user.setUsername("kiara");
+        user.setDisplayName("Kiara");
+        user.setPasswordHash("$2a$10$hash");
+        user.setRole("MEMBER");
+        user.setAvatarUrl(null);
+
+        when(userRepository.findByUsername("kiara")).thenReturn(Optional.of(user));
+
+        String dataUrl = "data:image/png;base64,aGVsbG8=";
+
+        mockMvc.perform(put("/api/v1/auth/profiles/kiara/avatar")
+                        .contentType("application/json")
+                        .content("{\"avatarUrl\":\"" + dataUrl + "\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value("kiara"))
+                .andExpect(jsonPath("$.displayName").value("Kiara"))
+                .andExpect(jsonPath("$.avatarUrl").value(dataUrl));
+
+        verify(userRepository).save(user);
+    }
+
+    @Test
+    void shouldReturn400WhenProfileAvatarTooLarge() throws Exception {
+        String tooLargeDataUrl = "data:image/png;base64," + "A".repeat(700 * 1024);
+
+        mockMvc.perform(put("/api/v1/auth/profiles/kiara/avatar")
+                        .contentType("application/json")
+                        .content("{\"avatarUrl\":\"" + tooLargeDataUrl + "\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldReturn400WhenProfileAvatarNotDataImage() throws Exception {
+        mockMvc.perform(put("/api/v1/auth/profiles/kiara/avatar")
+                        .contentType("application/json")
+                        .content("{\"avatarUrl\":\"https://example.com/avatar.png\"}"))
                 .andExpect(status().isBadRequest());
     }
 }
